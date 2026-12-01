@@ -1810,108 +1810,6 @@
                 padding: 0 16px
             }
         }
-    
-        /* Client testimonials carousel - matches the existing site theme */
-        .testimonials {
-            background: var(--bg);
-            overflow: hidden;
-        }
-
-        .testimonial-head {
-            text-align: center;
-            max-width: 720px;
-            margin: 0 auto 26px;
-        }
-
-        .testimonial-head p {
-            color: var(--mut);
-            margin: 10px 0 0;
-        }
-
-        .testimonial-marquee {
-            width: 100%;
-            overflow: hidden;
-            padding: 4px 0 18px;
-        }
-
-        .testimonial-track {
-            display: flex;
-            width: max-content;
-            gap: 18px;
-            animation: testimonial-scroll 38s linear infinite;
-            will-change: transform;
-        }
-
-        .testimonial-marquee:hover .testimonial-track,
-        .testimonial-marquee:focus-within .testimonial-track {
-            animation-play-state: paused;
-        }
-
-        .testimonial-group {
-            display: flex;
-            flex: 0 0 auto;
-            gap: 18px;
-        }
-
-        .testimonial-card {
-            box-sizing: border-box;
-            width: min(340px, 82vw);
-            min-height: 190px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 20px;
-            box-shadow: 0 6px 18px rgba(29, 42, 28, .06);
-        }
-
-        .testimonial-stars {
-            color: var(--amber);
-            letter-spacing: 3px;
-            font-size: 20px;
-            margin-bottom: 8px;
-        }
-
-        .testimonial-card blockquote {
-            margin: 4px 0 18px;
-            color: var(--ink);
-            line-height: 1.7;
-            overflow-wrap: anywhere;
-        }
-
-        .testimonial-card .client-name {
-            color: var(--green);
-            font-weight: 700;
-        }
-
-        .testimonial-empty {
-            max-width: 760px;
-            margin: 0 auto;
-            padding: 28px 24px;
-            text-align: center;
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(29, 42, 28, .06);
-            color: var(--mut);
-        }
-
-        @keyframes testimonial-scroll {
-            from { transform: translateX(0); }
-            to { transform: translateX(-50%); }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .testimonial-track { animation: none; }
-        }
-
-        @media(max-width:720px) {
-            .testimonial-card { width: min(300px, 84vw); }
-            .testimonial-track, .testimonial-group { gap: 12px; }
-        }
-
     </style>
     <meta name="description"
         content="Chiranjeevi Ayurvedic Abhyanga Kendra, Kajgaon: Ayurvedic massage, joint pain, back pain and paralysis (लखवा) therapy. चिरंजीवी आयुर्वेदिक अभ्यंग केंद्र, कजगाव. 7767037931">
@@ -2100,7 +1998,6 @@
                     <a href="#care"><span class="en">Ailments</span><span class="mr">आजार</span></a>
                     <a href="#therapies"><span class="en">Our therapy</span><span class="mr">आमचे उपचार</span></a>
                     <a href="#why"><span class="en">Why us</span><span class="mr">आम्ही का?</span></a>
-                    <a href="#testimonials"><span class="en">Client Testimonials</span><span class="mr">ग्राहकांचे अभिप्राय</span></a>
                     <a class="cta" href="#contact"><span class="en">Contact us</span><span class="mr">संपर्क
                             करा</span></a>
                 </div>
@@ -2818,22 +2715,6 @@
                 </ul>
             </div>
         </section>
-        <section class="testimonials" id="testimonials">
-            <div class="wrap">
-                <div class="testimonial-head">
-                    <h2><span class="en">Client Testimonials</span><span class="mr">ग्राहकांचे अभिप्राय</span></h2>
-                    <p><span class="en">Experiences shared by our valued clients.</span><span class="mr">आमच्या ग्राहकांनी व्यक्त केलेले अनुभव.</span></p>
-                </div>
-                <div class="testimonial-marquee" id="testimonialMarquee" aria-label="Client testimonials">
-                    <div class="testimonial-track" id="testimonialTrack"></div>
-                </div>
-                <div class="testimonial-empty" id="testimonialEmpty">
-                    <span class="en">Client feedback will be displayed here soon.</span>
-                    <span class="mr">ग्राहकांचे अभिप्राय लवकरच येथे प्रदर्शित केले जातील.</span>
-                </div>
-            </div>
-        </section>
-
         <section class="contact" id="contact">
             <div class="wrap">
                 <h2><span class="en">Book your visit</span><span class="mr">तुमची भेट बुक करा</span></h2>
@@ -2946,95 +2827,6 @@
         </svg></button>
     <script>
         (function () { var t = document.getElementById("tt"); function f() { t.classList.toggle("show", (window.scrollY || document.documentElement.scrollTop) > 300) } addEventListener("scroll", f, { passive: true }); f(); t.onclick = function () { scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }) } })();
-    </script>
-    <script>
-        /*
-          TESTIMONIALS / CLIENT FEEDBACK
-          ------------------------------
-          Add a new feedback by copying one object in this array.
-          These are DEMO examples only. Replace them with real client feedback
-          only after getting the client's permission.
-        */
-        (function () {
-            var feedbackList = [
-                {
-                    name: "shri.Patil,Chalisgoan",
-                    nameMr: "श्री.पाटील,चाळीसगाव",
-                    feedback: "The experience was comfortable and the staff explained the process clearly.",
-                    feedbackMr: "उपचाराचा अनुभव चांगला होता. उपचाराची पद्धत व्यवस्थित समजावून सांगितली.शांत वातावरण आणि एकूणच चांगला अनुभव.",
-                    rating: 5
-                },
-                {
-                    name: "shri.Mahesh Patil,Pachora",
-                    nameMr: "श्री.महेश पाटील,पाचोरा",
-                    feedback: "The centre was clean and the service was polite and helpful.",
-                    feedbackMr: "केंद्र स्वच्छ होते आणि सेवा नम्र व मदत करणारी होती.",
-                    rating: 5
-                },
-				{
-                    name: "Vishal Patil,Chalisgoan",
-                    nameMr: "विशाल पाटील, चाळीसगाव",
-                    feedback: "A calm environment and a good overall experience.",
-                    feedbackMr: "शांत वातावरण आणि एकूणच चांगला अनुभव.",
-                    rating: 5
-                }                
-            ];
-
-            var track = document.getElementById("testimonialTrack");
-            var empty = document.getElementById("testimonialEmpty");
-            if (!track || !empty) return;
-
-            function makeCard(item) {
-                var card = document.createElement("article");
-                card.className = "testimonial-card";
-
-                var stars = document.createElement("div");
-                stars.className = "testimonial-stars";
-                stars.setAttribute("aria-label", item.rating + " out of 5 stars");
-                stars.textContent = "★".repeat(Math.max(0, Math.min(5, item.rating || 0))) +
-                    "☆".repeat(5 - Math.max(0, Math.min(5, item.rating || 0)));
-
-                var quote = document.createElement("blockquote");
-                var en = document.createElement("span");
-                en.className = "en";
-                en.textContent = item.feedback;
-                var mr = document.createElement("span");
-                mr.className = "mr";
-                mr.textContent = item.feedbackMr;
-                quote.append(en, mr);
-
-                var name = document.createElement("div");
-                name.className = "client-name";
-                var enName = document.createElement("span");
-                enName.className = "en";
-                enName.textContent = "— " + item.name;
-                var mrName = document.createElement("span");
-                mrName.className = "mr";
-                mrName.textContent = "— " + item.nameMr;
-                name.append(enName, mrName);
-
-                card.append(stars, quote, name);
-                return card;
-            }
-
-            function makeGroup() {
-                var group = document.createElement("div");
-                group.className = "testimonial-group";
-                feedbackList.forEach(function (item) { group.appendChild(makeCard(item)); });
-                return group;
-            }
-
-            if (!feedbackList.length) {
-                empty.hidden = false;
-                track.parentElement.hidden = true;
-                return;
-            }
-
-            // Two identical groups create a seamless continuous scrolling loop.
-            track.append(makeGroup(), makeGroup());
-            empty.hidden = true;
-            track.parentElement.hidden = false;
-        })();
     </script>
 </body>
 
